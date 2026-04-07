@@ -1,6 +1,8 @@
 import Lead from './lead.model.js';
 import asyncHandler from '../../utils/asyncHandler.js';
 import * as res_ from '../../utils/apiResponse.js';
+import { sendMail } from '../../utils/mailer.js';
+import { newLeadEmail } from '../../utils/emailTemplates.js';
 
 // POST /api/contact — public form submission (creates a lead)
 export const submitContactForm = asyncHandler(async (req, res) => {
@@ -30,6 +32,13 @@ export const submitContactForm = asyncHandler(async (req, res) => {
     source,
     ipAddress: req.ip,
     userAgent: req.get('User-Agent'),
+  });
+
+  // Fire-and-forget — email failure must never break the form submission
+  const displayName = lead.firstName || lead.name || lead.email;
+  sendMail({
+    subject: `New Lead: ${displayName} via ${lead.source || 'Website'}`,
+    html: newLeadEmail(lead),
   });
 
   return res_.created(res, { id: lead._id }, 'Thank you! We will get back to you within 24 hours.');

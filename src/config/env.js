@@ -25,4 +25,14 @@ export const env = {
     adminEmail: process.env.SEED_ADMIN_EMAIL || 'admin@baynix.ai',
     adminPassword: process.env.SEED_ADMIN_PASSWORD || 'Change@Me123',
   },
+  smtp: {
+    host: required('EMAIL_HOST'),
+    port: Number(process.env.SMTP_PORT) || 587,
+    secure: process.env.SMTP_SECURE === 'true',
+    user: required('EMAIL_USER'),
+    pass: required('EMAIL_PASS'),
+    fromEmail: process.env.FROM_EMAIL || 'no-reply@alertsmail.in',
+    recipient: required('EMAIL_RECIPIENT'),
+    tlsMinVersion: process.env.TLSMINVERSION || 'TLSv1.2',
+  },
 };
