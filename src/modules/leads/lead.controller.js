@@ -36,10 +36,12 @@ export const submitContactForm = asyncHandler(async (req, res) => {
 
   // Fire-and-forget — email failure must never break the form submission
   const displayName = lead.firstName || lead.name || lead.email;
+  console.log(`New lead submitted: ${displayName} (${lead.email}) from ${lead.source || 'Website'}`);
   sendMail({
     subject: `New Lead: ${displayName} via ${lead.source || 'Website'}`,
     html: newLeadEmail(lead),
   });
+  console.log(`Lead email notification sent for ${displayName} (${lead.email})`);
 
   return res_.created(res, { id: lead._id }, 'Thank you! We will get back to you within 24 hours.');
 });
