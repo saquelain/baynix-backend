@@ -34,11 +34,10 @@ export const submitContactForm = asyncHandler(async (req, res) => {
     userAgent: req.get('User-Agent'),
   });
 
-  // Await the send — sendMail catches its own errors so this never throws.
-  // Awaiting ensures the SMTP connection completes before the process moves on,
-  // which is necessary on production servers where dangling promises get abandoned.
+  // Fire-and-forget — response goes out immediately, email sends in background.
+  // sendMail has its own try/catch and logs success/failure internally.
   const displayName = lead.firstName || lead.name || lead.email;
-  await sendMail({
+  sendMail({
     subject: `New Lead: ${displayName} via ${lead.source || 'Website'}`,
     html: newLeadEmail(lead),
   });

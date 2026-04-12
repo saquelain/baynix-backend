@@ -13,6 +13,9 @@ const transporter = nodemailer.createTransport({
   tls: {
     minVersion: env.smtp.tlsMinVersion,
   },
+  connectionTimeout: 10_000,  // 10s to establish TCP connection
+  greetingTimeout: 10_000,    // 10s for SMTP greeting after connect
+  socketTimeout: 15_000,      // 15s idle socket timeout
 });
 
 /**
