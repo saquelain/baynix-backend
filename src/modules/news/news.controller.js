@@ -64,7 +64,7 @@ export const getNewsByIdAdmin = asyncHandler(async (req, res) => {
 });
 
 export const createNews = asyncHandler(async (req, res) => {
-  const { title, summary, content, coverImage, source, sourceUrl, category, status, seo } =
+  const { title, summary, content, coverImage, source, sourceUrl, logoUrl, category, status, seo } =
     req.body;
   const slug = toSlug(title);
   const news = await News.create({
@@ -75,6 +75,7 @@ export const createNews = asyncHandler(async (req, res) => {
     coverImage,
     source,
     sourceUrl,
+    logoUrl,
     category,
     status,
     seo,
@@ -84,9 +85,9 @@ export const createNews = asyncHandler(async (req, res) => {
 });
 
 export const updateNews = asyncHandler(async (req, res) => {
-  const { title, summary, content, coverImage, source, sourceUrl, category, status, seo } =
+  const { title, summary, content, coverImage, source, sourceUrl, logoUrl, category, status, seo } =
     req.body;
-  const update = { summary, content, coverImage, source, sourceUrl, category, status, seo };
+  const update = { summary, content, coverImage, source, sourceUrl, logoUrl, category, status, seo };
   if (title) {
     update.title = title;
     update.slug = toSlug(title);

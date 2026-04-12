@@ -37,6 +37,10 @@ const newsSchema = new mongoose.Schema(
       type: String,
       trim: true,
     },
+    logoUrl: {
+      type: String,
+      trim: true,
+    },
     category: {
       type: String,
       enum: ['Product Launch', 'Technology', 'Business', 'Partnership', 'Other'],
